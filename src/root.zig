@@ -64,18 +64,18 @@ pub const Context = struct {
         if (@hasDecl(c, c.LIBGCCJIT_HAVE_gcc_jit_context_set_bool_use_external_driver)) {
             c.gcc_jit_context_set_bool_use_external_driver(self.ctx, @intFromBool(options.use_external_driver));
         }
-        if (@hasDecl(c, c.LIBGCCJIT_HAVE_gcc_jit_context_add_command_line_option)) {
+        if (@hasDecl(c, "gcc_jit_context_add_command_line_option")) {
             for (options.command_line_options) |cmd_option| {
                 const cmd_opt: [:0]const u8 = cmd_option[0.. :0];
                 c.gcc_jit_context_add_command_line_option(self.ctx, cmd_opt);
             }
         }
-        if (@hasDecl(c, c.LIBGCCJIT_HAVE_gcc_jit_context_add_driver_option)) {
+        if (@hasDecl(c, "gcc_jit_context_add_driver_option")) {
             for (options.driver_options) |driver_option| {
                 const drv_opt: [:0]const u8 = driver_option[0.. :0];
                 c.gcc_jit_context_add_driver_option(self.ctx, drv_opt);
             }
-        } else if (@hasDecl(c, c.LIBGCCJIT_HAVE_gcc_jit_context_add_command_line_option)) {
+        } else if (@hasDecl(c, "gcc_jit_context_add_command_line_option")) {
             for (options.driver_options) |driver_option| {
                 const drv_opt: [:0]const u8 = driver_option[0.. :0];
                 c.gcc_jit_context_add_command_line_option(self.ctx, drv_opt);

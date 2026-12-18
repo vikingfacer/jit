@@ -11,6 +11,10 @@ pub fn build(b: *std.Build) void {
     });
     jit.linkSystemLibrary("gccjit", .{});
 
+    const crti_path = std.mem.trim(u8, b.run(&.{ "sh", "-c", "dirname \"$(gcc -print-file-name=crti.o)\"" }), "\n\r ");
+    const options = b.addOptions();
+    options.addOption([]const u8, "crti_dir", crti_path);
+
     const exe = b.addExecutable(.{
         .name = "jit",
         .root_module = b.createModule(.{
@@ -19,6 +23,7 @@ pub fn build(b: *std.Build) void {
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "jit", .module = jit },
+                .{ .name = "build_options", .module = options.createModule() },
             },
         }),
     });
